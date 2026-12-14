@@ -83,23 +83,20 @@ export default function MelodyPlayerPreview() {
   const pct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
-    <div
-      className="mx-auto w-full max-w-[360px] rounded-[36px] border-[8px] border-slate-900 bg-[#F4F0FA] p-5 shadow-lg"
-      aria-label="Melody Player interactive mobile preview"
-    >
-      {/* Android Status Bar Header */}
-      <div className="mb-4 flex items-center justify-between text-xs">
-        <div className="flex items-center gap-1.5 text-[#6E5A8A]">
-          <Music className="h-3.5 w-3.5 text-[#6D28D9]" aria-hidden="true" />
-          <span className="font-medium tracking-wider uppercase">Now Playing</span>
+    <div className="w-full max-w-[420px]" aria-label="Melody Player">
+      {/* App Header Row */}
+      <div className="mb-4 flex items-center justify-between px-1 text-xs">
+        <div className="flex items-center gap-2 text-[#6E5A8A]">
+          <Music className="h-4 w-4 text-[#6D28D9]" aria-hidden="true" />
+          <span className="font-medium tracking-wider uppercase">Melody Player</span>
         </div>
         <span className="font-medium text-[#3B146E]">{status}</span>
       </div>
 
-      {/* Main White Card */}
-      <div className="rounded-[24px] border border-[#E3D8F5] bg-white p-5 shadow-sm">
+      {/* Main White Player Card */}
+      <div className="rounded-[28px] border border-[#E3D8F5] bg-white p-6 shadow-[0_18px_40px_-18px_rgba(59,20,110,0.22)]">
         {/* Square Album Cover */}
-        <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-gradient-to-br from-[#EDE7FA] via-[#DDD1F4] to-[#6D28D9]/20 shadow-sm">
+        <div className="relative aspect-square w-full overflow-hidden rounded-[20px] bg-gradient-to-br from-[#EDE7FA] via-[#DDD1F4] to-[#6D28D9]/20 shadow-sm">
           {!imgError ? (
             <img
               src="/media/melody_album_cover.jpg"
@@ -117,14 +114,20 @@ export default function MelodyPlayerPreview() {
         </div>
 
         {/* Track Metadata */}
-        <div className="mt-5 text-center">
-          <h4 className="truncate text-lg font-bold text-[#240A47]">Lavender Twilight</h4>
-          <p className="mt-0.5 truncate text-xs font-medium text-[#6D28D9]">Melody Studio Ensemble</p>
-          <p className="mt-0.5 truncate text-[11px] text-[#6E5A8A]">Velvet Nocturnes · Instrumental</p>
+        <div className="mt-6 text-center">
+          <h1 className="font-display truncate text-2xl font-bold text-[#240A47]">
+            Lavender Twilight
+          </h1>
+          <p className="mt-1 truncate text-sm font-medium text-[#6D28D9]">
+            Melody Studio Ensemble
+          </p>
+          <p className="mt-0.5 truncate text-xs text-[#6E5A8A]">
+            Velvet Nocturnes · Instrumental
+          </p>
         </div>
 
         {/* SeekBar & Duration */}
-        <div className="mt-5">
+        <div className="mt-6">
           <input
             type="range"
             min={0}
@@ -138,21 +141,21 @@ export default function MelodyPlayerPreview() {
               background: `linear-gradient(to right, #6D28D9 0%, #3B146E ${pct}%, #D8CEF0 ${pct}%, #D8CEF0 100%)`,
             }}
           />
-          <div className="mt-1.5 flex items-center justify-between font-mono text-[11px] tabular-nums">
+          <div className="mt-2 flex items-center justify-between font-mono text-xs tabular-nums">
             <span className="text-[#3B146E]">{formatTime(currentTime)}</span>
             <span className="text-[#6E5A8A]">{formatTime(duration)}</span>
           </div>
         </div>
 
         {/* Transport Controls: Pause, Play, Stop */}
-        <div className="mt-5 flex items-center justify-center gap-6">
+        <div className="mt-6 flex items-center justify-center gap-7">
           <div className="flex flex-col items-center">
             <button
               type="button"
               onClick={handlePause}
               disabled={!isPlaying}
               aria-label="Pause audio"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E3D8F5] bg-[#EAE2F8] text-[#3B146E] transition-opacity hover:bg-[#DDD1F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-45"
+              className="flex h-14 w-14 items-center justify-center rounded-full border border-[#E3D8F5] bg-[#EAE2F8] text-[#3B146E] transition-all hover:bg-[#DDD1F4] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Pause className="h-5 w-5 fill-current" aria-hidden="true" />
             </button>
@@ -165,11 +168,11 @@ export default function MelodyPlayerPreview() {
               onClick={handlePlay}
               disabled={isPlaying}
               aria-label="Play audio"
-              className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#6D28D9] to-[#240A47] text-white shadow-md transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-65"
+              className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-gradient-to-br from-[#6D28D9] to-[#240A47] text-white shadow-[0_10px_22px_rgba(59,20,110,0.35)] transition-all hover:opacity-95 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-65"
             >
               <Play className="ml-0.5 h-7 w-7 fill-current" aria-hidden="true" />
             </button>
-            <span className="mt-1.5 text-[11px] font-medium text-[#3B146E]">Play</span>
+            <span className="mt-1.5 text-xs font-medium text-[#3B146E]">Play</span>
           </div>
 
           <div className="flex flex-col items-center">
@@ -178,7 +181,7 @@ export default function MelodyPlayerPreview() {
               onClick={handleStop}
               disabled={!canStop}
               aria-label="Stop audio"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E3D8F5] bg-[#EAE2F8] text-[#3B146E] transition-opacity hover:bg-[#DDD1F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-45"
+              className="flex h-14 w-14 items-center justify-center rounded-full border border-[#E3D8F5] bg-[#EAE2F8] text-[#3B146E] transition-all hover:bg-[#DDD1F4] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Square className="h-4 w-4 fill-current" aria-hidden="true" />
             </button>
